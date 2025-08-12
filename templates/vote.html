@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote</title>
+</head>
+<body>
+    <h2>Cast Your Vote</h2>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+        <input type="radio" name="candidate" value="Candidate A" required> Candidate A<br>
+        <input type="radio" name="candidate" value="Candidate B"> Candidate B<br>
+        <button type="submit">Submit Vote</button>
+    </form>
+    <a href="/logout">Logout</a>
+</body>
+</html>
